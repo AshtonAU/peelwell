@@ -1,0 +1,2 @@
+# The executable emits this table byte for byte on every platform.
+docs/compatibility.md text eol=lf

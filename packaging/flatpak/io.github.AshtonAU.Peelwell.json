@@ -1,0 +1,31 @@
+{
+  "app-id": "io.github.AshtonAU.Peelwell",
+  "runtime": "org.freedesktop.Platform",
+  "runtime-version": "25.08",
+  "sdk": "org.freedesktop.Sdk",
+  "command": "peelwell",
+  "finish-args": [
+    "--share=network", "--share=ipc", "--socket=wayland", "--socket=fallback-x11",
+    "--device=dri", "--system-talk-name=org.bluez", "--filesystem=xdg-run/peelwell-bluetooth:create", "--filesystem=xdg-documents"
+  ],
+  "rename-desktop-file": "peelwell.desktop",
+  "rename-icon": "peelwell",
+  "modules": [
+    {
+      "name": "peelwell",
+      "buildsystem": "simple",
+      "sources": [
+        {"type": "dir", "path": "source"},
+        "rust-sources.json"
+      ],
+      "build-commands": [
+        "for component in rustc rust-std cargo; do ./compiler/$component/install.sh --prefix=$PWD/toolchain --disable-ldconfig || exit 1; done",
+        "CARGO_HOME=$PWD/cargo-home PATH=$PWD/toolchain/bin:$PATH cargo build --frozen --release --bins",
+        "sh packaging/stage-linux.sh target/release /app/bin /app/share",
+        "sed 's/name=\"peelwell\"/name=\"io.github.AshtonAU.Peelwell\"/' packaging/peelwell-project.xml | install -Dm644 /dev/stdin /app/share/mime/packages/io.github.AshtonAU.Peelwell.xml",
+        "sed 's/>peelwell.desktop</>io.github.AshtonAU.Peelwell.desktop</' packaging/io.github.AshtonAU.Peelwell.metainfo.xml | install -Dm644 /dev/stdin /app/share/metainfo/io.github.AshtonAU.Peelwell.metainfo.xml",
+        "rm /app/share/mime/packages/peelwell-project.xml"
+      ]
+    }
+  ]
+}

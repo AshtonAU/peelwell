@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "title": "Seed packets",
+  "master": {
+    "width_mm": 40, "height_mm": 20, "dpi": 300,
+    "layout": "solid_header", "brand": "Garden", "footer": "Seeds", "imported": [],
+    "layers": [
+      {"name": "Band", "x": 40, "y": 70, "width": 380, "height": 76, "rotation": 0,
+       "kind": {"type": "shape", "shape": "rounded_rect", "filled": true, "stroke": 1}},
+      {"name": "Variety", "x": 52, "y": 76, "width": 356, "height": 64, "rotation": 0,
+       "kind": {"type": "text", "value": "{name} / {detail}", "font_size": 32,
+                "bold": true, "italic": true, "align": "center", "valign": "middle", "invert": true,
+                "spans": [{"start": 9, "end": 17, "font_size": 24}]}}
+    ]
+  },
+  "variants": [
+    {"id": 1, "name": "Rye", "detail": "1 g", "stock": "White", "ribbon": "Black", "quantity": 1},
+    {"id": 2, "name": "Sweet alyssum", "detail": "12 g", "stock": "White", "ribbon": "Black", "quantity": 1}
+  ],
+  "approvals": []
+}

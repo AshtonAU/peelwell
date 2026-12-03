@@ -1,0 +1,12 @@
+accepted = [
+    "MIT", "MIT-0", "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-2-Clause", "BSD-3-Clause",
+    "ISC", "Zlib", "CC0-1.0", "Unicode-3.0", "Unicode-DFS-2016", "BSL-1.0", "MPL-2.0",
+    "OFL-1.1", "Unlicense", "0BSD", "CDLA-Permissive-2.0", "bzip2-1.0.6",
+]
+targets = ["x86_64-unknown-linux-gnu"]
+ignore-build-dependencies = true
+ignore-dev-dependencies = true
+
+# Peelwell itself; every dependency must still use one of the licences above.
+[peelwell]
+accepted = ["GPL-3.0-or-later"]

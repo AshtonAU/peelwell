@@ -1,0 +1,12 @@
+<Glabels-document xmlns="http://glabels.org/xmlns/3.0/">
+  <Template><Label-rectangle id="0" width="40mm" height="20mm"/></Template>
+  <Objects id="0">
+    <Object-text x="2mm" y="1mm" w="20mm" h="4mm"><Span font_size="9" font_weight="Bold">Spool A</Span></Object-text>
+    <Object-box x="1mm" y="2mm" w="37mm" h="14mm" line_width="1pt"/>
+    <Object-line x="1mm" y="7mm" dx="20mm" dy="2mm"/>
+    <Object-ellipse x="25mm" y="1mm" w="8mm" h="4mm" fill_color="0x000000ff"/>
+    <Object-barcode x="2mm" y="10mm" w="18mm" h="8mm" style="CODE128" data="A1"/>
+    <Object-barcode x="25mm" y="9mm" w="9mm" h="9mm" style="QR" data="A1"/>
+    <Object-text x="2mm" y="1mm" w="20mm" h="4mm"><Span>Mixed</Span><Span font_family="JetBrains Mono" font_italic="True"> style</Span></Object-text>
+  </Objects>
+</Glabels-document>

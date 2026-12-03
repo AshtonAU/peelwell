@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "title": "Storage",
+  "master": {
+    "width_mm": 40,
+    "height_mm": 20,
+    "dpi": 300,
+    "layout": "open_header",
+    "brand": "SHELF",
+    "footer": "Bin 4"
+  },
+  "variants": [
+    {"name": "Washers", "detail": "M6", "stock": "White", "ribbon": "Black", "quantity": 3}
+  ],
+  "approvals": []
+}

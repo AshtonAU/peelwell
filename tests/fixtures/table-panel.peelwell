@@ -1,0 +1,78 @@
+{
+  "approvals": [],
+  "version": 7,
+  "title": "Pantry panel",
+  "master": {
+    "width_mm": 40.0,
+    "height_mm": 30.0,
+    "dpi": 300,
+    "printer": "M3",
+    "layout": "open_header",
+    "brand": "PANTRY",
+    "footer": "",
+    "imported": [],
+    "layers": [
+      {
+        "name": "Panel",
+        "x": 12.0,
+        "y": 12.0,
+        "width": 448.0,
+        "height": 252.0,
+        "rotation": 0.0,
+        "kind": {
+          "type": "table",
+          "columns": [null, 14.0],
+          "rows": [4.0, null, null, null, null],
+          "header": true,
+          "style": {"font_size": 30.0},
+          "cells": [
+            [{"text": "Nutrition", "col_span": 2, "align": "center"}, {}],
+            [{"text": "Energy"}, {"text": "{energy}", "align": "right"}],
+            [{"text": "Protein"}, {"text": "12 g", "align": "right"}],
+            [{"text": "Batch", "italic": true}, {"text": "{lot}", "align": "right", "font": "Inter", "weight": 600}],
+            [{"text": "Keep sealed and dry, away from light"}, {"text": "{name}", "align": "center"}]
+          ]
+        }
+      },
+      {
+        "name": "Spec",
+        "x": 12.0,
+        "y": 276.0,
+        "width": 448.0,
+        "height": 66.0,
+        "rotation": 0.0,
+        "kind": {
+          "type": "table",
+          "columns": [null, null, null],
+          "rows": [null, null],
+          "borders": {"outer": false, "vertical": false, "stroke": 1},
+          "style": {"padding": 2.0},
+          "cells": [
+            [{"text": "Size"}, {"text": "Voltage"}, {"text": "Batch", "row_span": 2, "valign": "bottom", "wrap": "shrink"}],
+            [{"text": "{detail}"}, {"text": "230 V"}, {}]
+          ]
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": 0,
+      "stock": "White",
+      "ribbon": "Black",
+      "name": "Oats",
+      "detail": "1 kg",
+      "quantity": 10,
+      "fields": {"energy": "1550 kJ", "lot": "L-0412"}
+    },
+    {
+      "id": 0,
+      "stock": "White",
+      "ribbon": "Black",
+      "name": "Lentils",
+      "detail": "500 g",
+      "quantity": 6,
+      "fields": {"energy": "1480 kJ", "lot": "L-0519"}
+    }
+  ]
+}

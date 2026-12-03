@@ -1,0 +1,24 @@
+* { box-sizing: border-box }
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #1c2820; background: #fcfcf8 }
+body { max-width: 68rem; margin: auto; padding: clamp(1rem, 3vw, 3rem) }
+header { border-bottom: 2px solid #26382c; padding-bottom: 1.1rem }
+h1 { margin: .3rem 0 .7rem; line-height: 1.04; font-size: clamp(2rem, 5vw, 3.75rem); overflow-wrap: anywhere }
+header p:first-child { color: #355840; font-size: .85rem; font-weight: 650 }
+p { margin: .35rem 0; color: #445248; font-size: .88rem }
+main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 2rem; margin-top: 1.6rem }
+article { min-width: 0; break-inside: avoid }
+.sample { display: grid; place-items: center; background: #efefe8; padding: 1.3rem; min-height: 9rem }
+img { display: block; max-width: 100%; width: calc(var(--label-width) * 1.5); height: auto; image-rendering: pixelated }
+.caption { display: flex; justify-content: space-between; gap: .5rem; align-items: baseline; margin: .75rem 0 .15rem }
+h2 { margin: 0; font-size: 1.05rem; overflow-wrap: anywhere }
+.caption span { flex-shrink: 0; font-variant-numeric: tabular-nums }
+@media print {
+    @page { margin: 14mm }
+    :root { background: white; color: black }
+    body { max-width: none; padding: 0 }
+    header { padding-bottom: 4mm }
+    main { display: block; margin-top: 5mm }
+    article { margin-bottom: 6mm; padding-bottom: 4mm; border-bottom: 1px solid #c7c9c2 }
+    .sample { justify-content: start; min-height: 0; padding: 0; background: none }
+    img { width: var(--label-width); print-color-adjust: exact }
+}

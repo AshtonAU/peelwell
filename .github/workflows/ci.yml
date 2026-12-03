@@ -1,0 +1,170 @@
+name: Desktop builds
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: '0'
+  PEELWELL_SIMULATED_PRINTER: ok
+
+jobs:
+  source-package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check the source recipe
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$PR_BASE" ]; then
+            python3 -B tests/packaging/aur_source.py --pr-base "$PR_BASE"
+          else
+            python3 -B tests/packaging/aur_source.py --require-tag
+          fi
+
+  native:
+    # Linux is the supported platform; Windows and macOS are preview builds.
+    continue-on-error: ${{ matrix.os != 'ubuntu-24.04' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux system libraries and software renderer
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            appstream libarchive-tools pkg-config libdbus-1-dev libxkbcommon-dev libwayland-dev libfontconfig1-dev \
+            libvulkan1 mesa-vulkan-drivers
+          for icd in /usr/share/vulkan/icd.d/lvp_icd*.json; do
+            test -e "$icd"
+            echo "VK_ICD_FILENAMES=$icd" >> "$GITHUB_ENV"
+            break
+          done
+      - name: Select pinned toolchain
+        run: rustup show active-toolchain
+      - uses: Swatinem/rust-cache@v2
+      - name: Format
+        if: runner.os == 'Linux'
+        run: cargo fmt --all --check
+      - name: Validate software catalogue entry
+        if: runner.os == 'Linux'
+        run: appstreamcli validate --no-net packaging/io.github.AshtonAU.Peelwell.metainfo.xml
+      - name: Lint
+        run: cargo clippy --locked --all-targets -- -D warnings
+      # The Linux packaging script runs the same tests and release build.
+      - name: Test in temporary storage
+        if: runner.os != 'Linux' || !(startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch')
+        shell: bash
+        run: |
+          export CARGO_HOME="${CARGO_HOME:-$HOME/.cargo}"
+          export RUSTUP_HOME="$(rustup show home)"
+          scratch=$(mktemp -d)
+          trap 'rm -rf "$scratch"' EXIT
+          unset XDG_CONFIG_HOME XDG_STATE_HOME XDG_DATA_HOME
+          HOME="$scratch" APPDATA="$scratch/Roaming" LOCALAPPDATA="$scratch/Local" cargo test --locked
+      - name: Build all programs
+        if: runner.os == 'Windows' || !(startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch')
+        run: cargo build --locked --release --bins
+
+      - name: Package Linux tarball and AppImage
+        if: runner.os == 'Linux' && (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch')
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: '1'
+        run: |
+          sudo apt-get install -y --no-install-recommends \
+            autoconf automake build-essential curl libtool libfuse3-dev libzstd-dev squashfs-tools
+          cargo install cargo-about --version '=0.9.3' --locked --features cli
+          ./packaging/release-linux.sh
+          ./packaging/appimage/build.sh dist/*.tar.gz
+          python3 packaging/check-window.py dist/*.AppImage
+
+      - name: Sign Windows programs when a certificate is configured
+        if: runner.os == 'Windows' && startsWith(github.ref, 'refs/tags/v')
+        env:
+          WINDOWS_CERTIFICATE_PFX: ${{ secrets.WINDOWS_CERTIFICATE_PFX }}
+          WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+        run: |
+          if ($env:WINDOWS_CERTIFICATE_PFX) { ./packaging/windows/sign.ps1 }
+      - name: Package Windows zip
+        if: runner.os == 'Windows' && (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch')
+        run: ./packaging/windows/build.ps1
+
+      - name: Import macOS signing identity when configured
+        if: runner.os == 'macOS' && startsWith(github.ref, 'refs/tags/v')
+        env:
+          MACOS_CERTIFICATE_P12: ${{ secrets.MACOS_CERTIFICATE_P12 }}
+          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+        run: |
+          if [[ -n "$MACOS_CERTIFICATE_P12" ]]; then ./packaging/macos/import-signing-identity.sh; fi
+      - name: Package universal macOS disk image
+        if: runner.os == 'macOS' && (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch')
+        run: |
+          rustup target add x86_64-apple-darwin aarch64-apple-darwin
+          command -v rsvg-convert || brew install librsvg
+          ./packaging/macos/build.sh
+      - name: Notarize signed disk image when credentials are configured
+        if: runner.os == 'macOS' && startsWith(github.ref, 'refs/tags/v') && env.MACOS_SIGN_IDENTITY != ''
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          if [[ -n "$APPLE_ID" ]]; then
+            xcrun notarytool submit dist/*.dmg --wait --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD"
+            xcrun stapler staple dist/*.dmg
+            xcrun stapler validate dist/*.dmg
+          fi
+      - name: Upload packages
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Peelwell-${{ runner.os }}
+          path: dist/
+          if-no-files-found: error
+          compression-level: 0
+
+  flatpak:
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show active-toolchain
+      - uses: Swatinem/rust-cache@v2
+      - name: Install Flatpak builder and SDK source
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder
+          flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+      - name: Build Flatpak bundle
+        run: ./packaging/flatpak/build.sh
+      - name: Open the installed Flatpak
+        run: |
+          flatpak install --user --assumeyes dist/io.github.AshtonAU.Peelwell.flatpak
+          dbus-run-session -- flatpak run --command=sh io.github.AshtonAU.Peelwell -ec '
+            export HOME=$(mktemp -d) PEELWELL_SIMULATED_PRINTER=ok
+            unset XDG_CONFIG_HOME XDG_STATE_HOME XDG_DATA_HOME
+            cd "$HOME"
+            echo "[{\"t\":0.5,\"type\":\"mark\",\"name\":\"ready\"}]" > steps.json
+            peelwell --script steps.json --at mark:ready --tree tree.json --size 1240x820
+            grep -q "New design" tree.json
+          '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Peelwell-Flatpak
+          path: dist/*.flatpak
+          if-no-files-found: error
+          compression-level: 0

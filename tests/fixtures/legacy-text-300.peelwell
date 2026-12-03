@@ -1,0 +1,860 @@
+{
+ "version": 1,
+ "title": "Legacy text 300",
+ "master": {
+  "layers": [
+   {
+    "name": "t0",
+    "x": 6.0,
+    "y": 4.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": false,
+     "align": "left",
+     "valign": "top",
+     "invert": false
+    }
+   },
+   {
+    "name": "t1",
+    "x": 156.0,
+    "y": 4.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": false,
+     "align": "left",
+     "valign": "middle",
+     "invert": false
+    }
+   },
+   {
+    "name": "t2",
+    "x": 306.0,
+    "y": 4.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": false,
+     "align": "left",
+     "valign": "bottom",
+     "invert": false
+    }
+   },
+   {
+    "name": "t3",
+    "x": 6.0,
+    "y": 28.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": false,
+     "align": "center",
+     "valign": "top",
+     "invert": false
+    }
+   },
+   {
+    "name": "t4",
+    "x": 156.0,
+    "y": 28.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": false,
+     "align": "center",
+     "valign": "middle",
+     "invert": false
+    }
+   },
+   {
+    "name": "t5",
+    "x": 306.0,
+    "y": 28.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": false,
+     "align": "center",
+     "valign": "bottom",
+     "invert": false
+    }
+   },
+   {
+    "name": "t6",
+    "x": 6.0,
+    "y": 52.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": false,
+     "align": "right",
+     "valign": "top",
+     "invert": false
+    }
+   },
+   {
+    "name": "t7",
+    "x": 156.0,
+    "y": 52.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": false,
+     "align": "right",
+     "valign": "middle",
+     "invert": false
+    }
+   },
+   {
+    "name": "t8",
+    "x": 306.0,
+    "y": 52.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": false,
+     "align": "right",
+     "valign": "bottom",
+     "invert": false
+    }
+   },
+   {
+    "name": "t9",
+    "x": 6.0,
+    "y": 76.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": false,
+     "italic": true,
+     "align": "left",
+     "valign": "top",
+     "invert": false
+    }
+   },
+   {
+    "name": "t10",
+    "x": 156.0,
+    "y": 76.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": false,
+     "italic": true,
+     "align": "left",
+     "valign": "middle",
+     "invert": false
+    }
+   },
+   {
+    "name": "t11",
+    "x": 306.0,
+    "y": 76.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": false,
+     "italic": true,
+     "align": "left",
+     "valign": "bottom",
+     "invert": false
+    }
+   },
+   {
+    "name": "t12",
+    "x": 6.0,
+    "y": 100.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": false,
+     "italic": true,
+     "align": "center",
+     "valign": "top",
+     "invert": false
+    }
+   },
+   {
+    "name": "t13",
+    "x": 156.0,
+    "y": 100.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": false,
+     "italic": true,
+     "align": "center",
+     "valign": "middle",
+     "invert": false
+    }
+   },
+   {
+    "name": "t14",
+    "x": 306.0,
+    "y": 100.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": false,
+     "italic": true,
+     "align": "center",
+     "valign": "bottom",
+     "invert": false
+    }
+   },
+   {
+    "name": "t15",
+    "x": 6.0,
+    "y": 124.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": false,
+     "italic": true,
+     "align": "right",
+     "valign": "top",
+     "invert": false
+    }
+   },
+   {
+    "name": "t16",
+    "x": 156.0,
+    "y": 124.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": false,
+     "italic": true,
+     "align": "right",
+     "valign": "middle",
+     "invert": false
+    }
+   },
+   {
+    "name": "t17",
+    "x": 306.0,
+    "y": 124.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": false,
+     "italic": true,
+     "align": "right",
+     "valign": "bottom",
+     "invert": false
+    }
+   },
+   {
+    "name": "t18",
+    "x": 6.0,
+    "y": 148.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": true,
+     "align": "left",
+     "valign": "top",
+     "invert": false
+    }
+   },
+   {
+    "name": "t19",
+    "x": 156.0,
+    "y": 148.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": true,
+     "align": "left",
+     "valign": "middle",
+     "invert": false
+    }
+   },
+   {
+    "name": "t20",
+    "x": 306.0,
+    "y": 148.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": true,
+     "align": "left",
+     "valign": "bottom",
+     "invert": false
+    }
+   },
+   {
+    "name": "t21",
+    "x": 6.0,
+    "y": 172.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": true,
+     "align": "center",
+     "valign": "top",
+     "invert": false
+    }
+   },
+   {
+    "name": "t22",
+    "x": 156.0,
+    "y": 172.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": true,
+     "align": "center",
+     "valign": "middle",
+     "invert": false
+    }
+   },
+   {
+    "name": "t23",
+    "x": 306.0,
+    "y": 172.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": true,
+     "align": "center",
+     "valign": "bottom",
+     "invert": false
+    }
+   },
+   {
+    "name": "t24",
+    "x": 6.0,
+    "y": 196.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": true,
+     "align": "right",
+     "valign": "top",
+     "invert": false
+    }
+   },
+   {
+    "name": "t25",
+    "x": 156.0,
+    "y": 196.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": true,
+     "align": "right",
+     "valign": "middle",
+     "invert": false
+    }
+   },
+   {
+    "name": "t26",
+    "x": 306.0,
+    "y": 196.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": true,
+     "align": "right",
+     "valign": "bottom",
+     "invert": false
+    }
+   },
+   {
+    "name": "t27",
+    "x": 6.0,
+    "y": 220.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": true,
+     "italic": true,
+     "align": "left",
+     "valign": "top",
+     "invert": false
+    }
+   },
+   {
+    "name": "t28",
+    "x": 156.0,
+    "y": 220.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": true,
+     "italic": true,
+     "align": "left",
+     "valign": "middle",
+     "invert": false
+    }
+   },
+   {
+    "name": "t29",
+    "x": 306.0,
+    "y": 220.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": true,
+     "italic": true,
+     "align": "left",
+     "valign": "bottom",
+     "invert": false
+    }
+   },
+   {
+    "name": "t30",
+    "x": 6.0,
+    "y": 244.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": true,
+     "italic": true,
+     "align": "center",
+     "valign": "top",
+     "invert": false
+    }
+   },
+   {
+    "name": "t31",
+    "x": 156.0,
+    "y": 244.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": true,
+     "italic": true,
+     "align": "center",
+     "valign": "middle",
+     "invert": false
+    }
+   },
+   {
+    "name": "t32",
+    "x": 306.0,
+    "y": 244.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": true,
+     "italic": true,
+     "align": "center",
+     "valign": "bottom",
+     "invert": false
+    }
+   },
+   {
+    "name": "t33",
+    "x": 6.0,
+    "y": 268.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": true,
+     "italic": true,
+     "align": "right",
+     "valign": "top",
+     "invert": false
+    }
+   },
+   {
+    "name": "t34",
+    "x": 156.0,
+    "y": 268.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": true,
+     "italic": true,
+     "align": "right",
+     "valign": "middle",
+     "invert": false
+    }
+   },
+   {
+    "name": "t35",
+    "x": 306.0,
+    "y": 268.0,
+    "width": 140.0,
+    "height": 22.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Elderflower 10 mg \u00b7 {name}",
+     "font_size": 18.0,
+     "bold": true,
+     "italic": true,
+     "align": "right",
+     "valign": "bottom",
+     "invert": false
+    }
+   },
+   {
+    "name": "small6",
+    "x": 6.0,
+    "y": 292.0,
+    "width": 200.0,
+    "height": 9.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "6 pt KEEP REFRIGERATED {detail}",
+     "font_size": 25.0,
+     "bold": false,
+     "align": "left",
+     "valign": "middle",
+     "invert": false
+    }
+   },
+   {
+    "name": "small8",
+    "x": 6.0,
+    "y": 302.0,
+    "width": 200.0,
+    "height": 12.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "8 pt Lot 2026-11 \u00b7 exp 04/27",
+     "font_size": 33.33333333333333,
+     "bold": true,
+     "align": "left",
+     "valign": "middle",
+     "invert": false
+    }
+   },
+   {
+    "name": "overflow",
+    "x": 220.0,
+    "y": 292.0,
+    "width": 60.0,
+    "height": 20.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "A line far too long for its box",
+     "font_size": 40.0,
+     "bold": false,
+     "italic": true,
+     "align": "left",
+     "valign": "middle",
+     "invert": false
+    }
+   },
+   {
+    "name": "capped",
+    "x": 290.0,
+    "y": 292.0,
+    "width": 120.0,
+    "height": 18.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Big",
+     "font_size": 400.0,
+     "bold": false,
+     "align": "left",
+     "valign": "middle",
+     "invert": false
+    }
+   },
+   {
+    "name": "inverted",
+    "x": 6.0,
+    "y": 318.0,
+    "width": 120.0,
+    "height": 20.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "INVERTED {name}",
+     "font_size": 16.0,
+     "bold": true,
+     "align": "center",
+     "valign": "middle",
+     "invert": true
+    }
+   },
+   {
+    "name": "inv-italic",
+    "x": 130.0,
+    "y": 318.0,
+    "width": 120.0,
+    "height": 20.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "slanted badge",
+     "font_size": 16.0,
+     "bold": false,
+     "italic": true,
+     "align": "right",
+     "valign": "bottom",
+     "invert": true
+    }
+   },
+   {
+    "name": "turned",
+    "x": 260.0,
+    "y": 312.0,
+    "width": 90.0,
+    "height": 18.0,
+    "rotation": 90.0,
+    "kind": {
+     "type": "text",
+     "value": "Rotated 90",
+     "font_size": 14.0,
+     "bold": false,
+     "align": "left",
+     "valign": "middle",
+     "invert": false
+    }
+   },
+   {
+    "name": "tilted",
+    "x": 330.0,
+    "y": 322.0,
+    "width": 100.0,
+    "height": 18.0,
+    "rotation": 17.0,
+    "kind": {
+     "type": "text",
+     "value": "Tilted text",
+     "font_size": 14.0,
+     "bold": true,
+     "align": "left",
+     "valign": "middle",
+     "invert": false
+    }
+   },
+   {
+    "name": "glyphs",
+    "x": 6.0,
+    "y": 342.0,
+    "width": 300.0,
+    "height": 20.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "\u0152uvre \u00bd \u2014 \u201cquoted\u201d \u2713 \u65e5\u672c \u00e9",
+     "font_size": 16.0,
+     "bold": false,
+     "align": "left",
+     "valign": "middle",
+     "invert": false
+    }
+   },
+   {
+    "name": "empty",
+    "x": 6.0,
+    "y": 364.0,
+    "width": 100.0,
+    "height": 10.0,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "",
+     "font_size": 10.0,
+     "bold": false,
+     "align": "left",
+     "valign": "middle",
+     "invert": false
+    }
+   },
+   {
+    "name": "fraction",
+    "x": 120.4,
+    "y": 364.37,
+    "width": 101.6,
+    "height": 12.5,
+    "rotation": 0.0,
+    "kind": {
+     "type": "text",
+     "value": "Fractional box",
+     "font_size": 11.3,
+     "bold": false,
+     "align": "left",
+     "valign": "middle",
+     "invert": false
+    }
+   }
+  ],
+  "width_mm": 50.0,
+  "height_mm": 40.0,
+  "dpi": 300,
+  "layout": "solid_header",
+  "brand": "FIELD STUDIES \u00b7 \u00c4rchive",
+  "footer": "GEOLOGICAL ARCHIVE \u2014 2026"
+ },
+ "variants": [
+  {
+   "id": 0,
+   "name": "Sandstone",
+   "detail": "SPECIMEN 01",
+   "stock": "White",
+   "ribbon": "Black",
+   "quantity": 1
+  },
+  {
+   "id": 0,
+   "name": "A considerably longer variant name",
+   "detail": "",
+   "stock": "White",
+   "ribbon": "Black",
+   "quantity": 1
+  },
+  {
+   "id": 0,
+   "name": "\u00d8",
+   "detail": "d\u00e9tail \u00b7 12",
+   "stock": "White",
+   "ribbon": "Black",
+   "quantity": 1
+  }
+ ],
+ "approvals": []
+}

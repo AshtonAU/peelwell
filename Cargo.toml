@@ -1,0 +1,97 @@
+[package]
+name = "peelwell"
+version = "1.0.0"
+edition = "2024"
+default-run = "peelwell"
+license = "GPL-3.0-or-later"
+description = "A native label design and production workspace for NIIMBOT and selected Brother and Phomemo printers"
+
+[features]
+default = []
+background-removal = ["dep:tract-onnx"]
+
+[dependencies]
+lzokay = "2.0.1"
+tract-onnx = { version = "0.23.10", optional = true }
+# Checks downloaded updates and background-removal models.
+sha2 = "0.10"
+rune = { git = "https://github.com/anomalyco/rune", rev = "8d81d77022927557f0a9f12520162cfb8c5c4fe9", features = ["tooling", "native-file-dialog"] }
+# The interface's message catalogues: keys checked at compile time, CLDR plurals and numbers.
+rune-i18n = { git = "https://github.com/anomalyco/rune", rev = "8d81d77022927557f0a9f12520162cfb8c5c4fe9" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+png = "0.18"
+resvg = { version = "0.45.1", default-features = false }
+image = { version = "0.25.10", default-features = false, features = ["bmp", "jpeg", "png", "gif", "webp"] }
+pdf-writer = "0.14"
+tempfile = "3"
+fontdue = "0.9"
+skrifa = "0.44"
+zeno = "0.3"
+ttf-parser = { version = "0.25", default-features = false }
+base64 = "0.22"
+flate2 = "1"
+# Unpacks a downloaded update; only regular files, folders and hard links are accepted.
+tar = { version = "0.4.46", default-features = false }
+quick-xml = "0.41"
+roxmltree = "0.21"
+zip = { version = "9.8", default-features = false, features = ["deflate-flate2"] }
+blake3 = "1"
+csv = "1.4"
+qrcodegen = "1.8"
+datamatrix = "0.3.3"
+rxing = { version = "0.9.4", default-features = false, features = ["encoders", "decoders", "oned", "aztec", "qrcode", "datamatrix", "pdf417", "encoding_rs"] }
+code128 = "0.2.1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync", "net"] }
+btleplug = "=0.13.5"
+futures = "0.3"
+uuid = "1"
+miniz_oxide = "0.8"
+# Kerning, ligatures and marks for label text; the shaper the window's own text uses.
+harfrust = "0.12"
+# Installed font families for text layers, through the platform's own font list. fontconfig
+# is loaded at run time, so the programs still start on a system without it.
+fontique = { version = "0.12", default-features = false, features = ["std", "system", "fontconfig-dlopen"] }
+calamine = "0.38.0"
+chrono = { version = "0.4.45", default-features = false, features = ["clock", "std", "serde"] }
+
+[build-dependencies]
+miniz_oxide = "0.8"
+rune-i18n = { git = "https://github.com/anomalyco/rune", rev = "8d81d77022927557f0a9f12520162cfb8c5c4fe9", features = ["codegen"] }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["process", "fs", "net"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Existing pairings and Bluetooth serial for Phomemo printers, through BlueZ.
+bluer = { version = "0.17.4", features = ["bluetoothd", "rfcomm"] }
+rustix = { version = "1", features = ["fs", "termios"] }
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+rustix = { version = "1", features = ["pty"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62.2", features = ["Storage"] }
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_Storage_FileSystem"] }
+
+[[bin]]
+name = "peelwell"
+path = "src/main.rs"
+
+[profile.dev]
+debug = 0
+
+# Rune requires its pinned renderer and platform patches in the consuming workspace.
+[patch.crates-io]
+wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "8d81d77022927557f0a9f12520162cfb8c5c4fe9" }
+winit = { git = "https://github.com/anomalyco/rune", rev = "8d81d77022927557f0a9f12520162cfb8c5c4fe9" }
+sctk-adwaita = { git = "https://github.com/anomalyco/rune", rev = "8d81d77022927557f0a9f12520162cfb8c5c4fe9" }
+parley_engine = { git = "https://github.com/anomalyco/rune", rev = "8d81d77022927557f0a9f12520162cfb8c5c4fe9" }
+accesskit_windows = { git = "https://github.com/anomalyco/rune", rev = "8d81d77022927557f0a9f12520162cfb8c5c4fe9" }
+accesskit_macos = { git = "https://github.com/anomalyco/rune", rev = "8d81d77022927557f0a9f12520162cfb8c5c4fe9" }
+
+[dev-dependencies]
+lzo = { version = "0.1.4", default-features = false }
+proptest = { version = "1.12", default-features = false, features = ["std"] }
+# Virtual time for the driver's tests, so the printer's real waits cost nothing.
+tokio = { version = "1", features = ["test-util"] }

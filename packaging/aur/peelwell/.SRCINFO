@@ -1,0 +1,25 @@
+pkgbase = peelwell
+	pkgdesc = Native thermal label designer with exact proofs and counted printing
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/AshtonAU/peelwell
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = git
+	makedepends = rust
+	makedepends = pkgconf
+	depends = dbus
+	depends = fontconfig
+	depends = vulkan-icd-loader
+	depends = libxkbcommon
+	depends = wayland
+	depends = libxcb
+	depends = gcc-libs
+	optdepends = bluez: Bluetooth printer support
+	optdepends = xdg-utils: open the file manager
+	options = !debug
+	source = git+https://github.com/AshtonAU/peelwell.git#tag=v1.0.0
+	sha256sums = SKIP
+
+pkgname = peelwell

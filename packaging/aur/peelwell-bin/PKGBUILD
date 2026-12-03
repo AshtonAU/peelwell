@@ -1,0 +1,34 @@
+pkgname=peelwell-bin
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Native thermal label designer with exact proofs and counted printing'
+arch=('x86_64')
+url='https://github.com/AshtonAU/peelwell'
+license=('GPL-3.0-or-later')
+depends=('dbus' 'fontconfig' 'vulkan-icd-loader' 'libxkbcommon' 'wayland' 'libxcb' 'gcc-libs')
+optdepends=('bluez: Bluetooth printer support' 'xdg-utils: open the file manager')
+provides=("peelwell=$pkgver")
+conflicts=('peelwell')
+_archive="peelwell-$pkgver-linux-x86_64.tar.gz"
+_release="$url/releases/download/v$pkgver"
+source=("$_release/$_archive" "$_release/$_archive.sha256")
+# The release script emits a checksum alongside the archive.
+sha256sums=('SKIP' 'SKIP')
+noextract=("$_archive")
+options=('!debug' '!strip')
+
+prepare() {
+  cd "$srcdir"
+  local checksum
+  checksum=$(awk -v file="$_archive" '$2 == file { print $1 }' "$_archive.sha256")
+  [[ $checksum =~ ^[[:xdigit:]]{64}$ ]] || return 1
+  printf '%s  %s\n' "$checksum" "$_archive" | sha256sum --check - || return 1
+  bsdtar -xf "$_archive"
+}
+
+package() {
+  cd "$srcdir/${_archive%.tar.gz}"
+  install -Dt "$pkgdir/usr/bin" bin/*
+  cp -r share "$pkgdir/usr/"
+  install -Dm644 -t "$pkgdir/usr/share/licenses/peelwell" LICENSE THIRD_PARTY.md licenses/OFL.txt licenses/CRATES.md
+}

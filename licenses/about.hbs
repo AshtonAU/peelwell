@@ -1,0 +1,18 @@
+# Crate licences
+
+Every Rust crate compiled into Peelwell's Linux build, grouped by licence, with the full licence text. Generated from `Cargo.lock` by `cargo about generate licenses/about.hbs`.
+
+{{#each overview}}
+- {{{name}}}: {{count}} crates
+{{/each}}
+
+{{#each licenses}}
+## {{{name}}}
+
+Used by: {{#each used_by}}{{{crate.name}}} {{crate.version}}{{#unless @last}}, {{/unless}}{{/each}}
+
+```
+{{{text}}}
+```
+
+{{/each}}

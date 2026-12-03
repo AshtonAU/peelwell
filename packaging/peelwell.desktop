@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Peelwell Label Maker
+GenericName=Label Designer
+Comment=Design labels, review order proofs and prepare print runs
+Exec=peelwell %f
+Icon=peelwell
+Terminal=false
+MimeType=application/x-peelwell-project;
+Categories=Graphics;
+Keywords=label maker;label printer;label designer;NIIMBOT;M3;D11;D110;B21;stickers;thermal transfer;Bluetooth;
+StartupNotify=true

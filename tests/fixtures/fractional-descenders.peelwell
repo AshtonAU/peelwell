@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "title": "Fractional lettering",
+  "master": {
+    "width_mm": 40, "height_mm": 20, "dpi": 300,
+    "layout": "solid_header", "brand": "Garden", "footer": "Seeds", "imported": [],
+    "layers": [
+      {"name": "Band", "x": 4, "y": 96, "width": 464, "height": 124, "rotation": 0,
+       "kind": {"type": "shape", "shape": "rounded_rect", "filled": true, "stroke": 1}},
+      {"name": "Complete descender", "x": 7.748, "y": 115.748, "width": 219.028, "height": 57.028, "rotation": 0,
+       "kind": {"type": "text", "value": "{name} / {detail}", "font_size": 47, "bold": true, "italic": true, "align": "center", "valign": "top", "invert": true, "wrap": "wrap",
+                "spans": [{"start": 9, "end": 17, "weight": 700}]}},
+      {"name": "Clipped descender", "x": 243.748, "y": 115.748, "width": 219.028, "height": 56.028, "rotation": 0,
+       "kind": {"type": "text", "value": "{name} / {detail}", "font_size": 47, "bold": true, "italic": true, "align": "center", "valign": "top", "invert": true, "wrap": "wrap",
+                "spans": [{"start": 9, "end": 17, "weight": 700}]}}
+    ]
+  },
+  "variants": [
+    {"id": 1, "name": "A", "detail": "1 mg", "stock": "White", "ribbon": "Black", "quantity": 1}
+  ],
+  "approvals": []
+}

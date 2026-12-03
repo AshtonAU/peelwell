@@ -1,0 +1,9 @@
+/target/
+
+# Personal designs stay local. Historical compatibility samples belong in tests/fixtures.
+*.peelwell
+!tests/fixtures/*.peelwell
+*.peelwell.lock
+
+# Release tarballs from packaging/release-linux.sh
+/dist/

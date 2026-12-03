@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key><string>io.github.AshtonAU.Peelwell</string>
+  <key>CFBundleName</key><string>Peelwell</string>
+  <key>CFBundleDisplayName</key><string>Peelwell</string>
+  <key>CFBundleExecutable</key><string>peelwell</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleIconFile</key><string>Peelwell.icns</string>
+  <key>LSMinimumSystemVersion</key><string>13.0</string>
+  <key>LSApplicationCategoryType</key><string>public.app-category.graphics-design</string>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSBluetoothAlwaysUsageDescription</key>
+  <string>Peelwell uses Bluetooth to find your label printer, check its settings and print the labels you choose.</string>
+</dict>
+</plist>

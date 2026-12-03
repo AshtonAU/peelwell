@@ -1,0 +1,127 @@
+m2-laser-silver-40x20	Laser Silver	PET	40	20	M2,M3	silver	gap	345
+m2-laser-silver-50x30	Laser Silver	PET	50	30	M2,M3	silver	gap	240
+m2-matte-silver-40x20	Matte Silver	PET	40	20	M2,M3	silver	gap	325
+m2-matte-silver-50x30	Matte Silver	PET	50	30	M2,M3	silver	gap	225
+m2-matte-silver-50x70	Matte Silver	PET	50	70	M2,M3	silver	gap	100
+m2-brushed-silver-40x20	Brushed Silver	PET	40	20	M2,M3	silver	gap	260
+m2-brushed-silver-50x30	Brushed Silver	PET	50	30	M2,M3	silver	gap	180
+m2-matte-black-40x20	Matte Black	PET	40	20	M2,M3	black	gap	325
+m2-matte-black-50x30	Matte Black	PET	50	30	M2,M3	black	gap	225
+m2-matte-black-square-40x40	Matte Black Square	PET	40	40	M2,M3	black	gap	170
+m2-matte-black-round-50x50	Matte Black Round	PET	50	50	M2,M3	black	gap	140
+m2-gloss-black-square-40x40	Gloss Black Square	PET	40	40	M2,M3	black	gap	185
+m2-gloss-black-round-50x50	Gloss Black Round	PET	50	50	M2,M3	black	gap	150
+m2-kraft-50x30	Kraft	Substrate unspecified	50	30	M2,M3	kraft	gap	225
+m2-gloss-black-40x20	Gloss Black	PET	40	20	M2,M3	black	gap	325
+m2-gloss-black-50x30	Gloss Black	PET	50	30	M2,M3	black	gap	240
+m2-white-40x20	White	PET	40	20	M2,M3	white	gap	325
+m2-white-50x30	White	PET	50	30	M2,M3	white	gap	225
+m2-white-50x70	White	PET	50	70	M2,M3	white	gap	100
+m2-round-white-28x14	Round White	PET	28	14	M2,M3	white	gap	400
+m2-round-white-50x50	Round White	PET	50	50	M2,M3	white	gap	140
+m2-white-50x90	White	PET	50	90	M2,M3	white	gap	80
+m2-cirwhite-34x17	CirWhite	PET	34	17	M2,M3	white	gap	345
+m2-white-30x20	White	PET	30	20	M2,M3	white	gap	250
+m2-round-white-20x20	Round White	PET	20	20	M2,M3	white	gap	340
+m2-clear-40x20	Clear	PET	40	20	M2,M3	clear	transparent	325
+m2-clear-50x80	Clear	PET	50	80	M2,M3	clear	transparent	90
+m2-clear-50x30	Clear	PET	50	30	M2,M3	clear	transparent	225
+m2-round-clear-31x31	Round Clear	PET	31	31	M2,M3	clear	transparent	220
+m2-round-clear-20x20	Round Clear	PET	20	20	M2,M3	clear	transparent	325
+m2-round-clear-28x14	Round Clear	PET	28	14	M2,M3	clear	transparent	375
+m2-clear-40x60	Clear	PET	40	60	M2,M3	clear	transparent	115
+m2-round-clear-31x14	Round Clear	PET	31	14	M2,M3	clear	transparent	375
+m2-gold-40x20	Gold	PET	40	20	M2,M3	gold	gap	345
+m2-gradprlpink-40x20	GradPrlPink	PET	40	20	M2,M3	pink	gap	345
+m2-self-laminating-black-35-25x50	Self-Laminating Black	PET	35.25	50	M2,M3	black	gap	110
+m2-cirwhite-14-14x2-34x17	CirWhite（14*14x2）	PET	34	17	M2,M3	white	gap	345
+m2-rnd-3colors-10-10x2-24x13	RND 3Colors(10*10x2)	PET	24	13	M2,M3	white	gap	420
+m2-rnd-6colors-12-12x2-28x15	RND 6Colors（12*12x2）	PET	28	15	M2,M3	white	gap	380
+m2-orange-flex-40x20	Orange Flex	PET	40	20	M2,M3	orange	gap	325
+m2-pink-flex-40x20	Pink Flex	PET	40	20	M2,M3	pink	gap	325
+m2-blue-red-green-40x20	Blue/Red/Green	PET	40	20	M2,M3	blue	gap	345
+m2-laser-silver-three-colour-40x20	Laser Silver three-colour	PET	40	20	M2,M3	silver	gap	345
+m2-purple-flex-40x20	Purple Flex	PET	40	20	M2,M3	purple	gap	325
+m2-vial-body-3-color-set-40x20	Vial Body 3-Color Set	PET	40	20	M2,M3	white	gap	325
+m2-vial-cap-3-color-set-14-14x2-34x17	Vial Cap 3-Color Set(14*14x2)	PET	34	17	M2,M3	white	gap	365
+m2-3-color-round-set-40x40	3-Color Round Set	PET	40	40	M2,M3	white	gap	170
+m2-blue-50x90	Blue	Substrate unspecified	50	90	M2,M3	blue	gap	85
+m2-green-50x90	Green	Substrate unspecified	50	90	M2,M3	green	gap	85
+m2-red-50x90	Red	Substrate unspecified	50	90	M2,M3	red	gap	85
+m2-yellow-50x90	Yellow	Substrate unspecified	50	90	M2,M3	yellow	gap	85
+m2-ln2-196-c-25x9-5	LN2(-196°C)	Substrate unspecified	25	9.5	M2,M3	white	gap	385
+m2-ln-196-c-36-5x9-5	LN (-196°C)	Substrate unspecified	36.5	9.5	M2,M3	white	gap	385
+m2-white-ln2-40x20	White LN2	Substrate unspecified	40	20	M2,M3	white	gap	260
+m2-gloss-black-40x40	Gloss Black	PET	40	40	M2,M3	black	gap	185
+m2-silver-50x30	Silver	PET	50	30	M2,M3	silver	gap	225
+m2-jewelry-label-30x70	Jewelry Label	PET	30	70	M2,M3	white	gap	100
+m2-yellow-cable-25x78	Yellow Cable	PET	25	78	M2,M3	yellow	gap	80
+m2-silver-50x70	Silver	PET	50	70	M2,M3	silver	gap	100
+m2-liquid-nitrogen-label-for-lab-36-5x9-5	Liquid Nitrogen Label for Lab	PET	36.5	9.5	M2,M3	white	gap	385
+m2-low-temperature-freezing-25x9-5	Low Temperature Freezing	PET	25	9.5	M2,M3	white	gap	385
+m2-3-color-rnd-set-40x40	3-Color RND Set	PET	40	40	M2,M3	white	gap	170
+b-white-50x30	White	Thermal label paper	50	30	B1,B21,B3S	white	gap	230
+b-round-50x50	Round	Thermal label paper	50	50	B1,B21,B3S	white	gap	150
+b-white-50x80	White	Thermal label paper	50	80	B1,B21,B3S	white	gap	95
+b-white-50x70	White	Thermal label paper	50	70	B1,B21,B3S	white	gap	110
+b-round-31x31	Round	Thermal label paper	31	31	B1,B21,B3S	white	gap	210
+b-white-40x30	White	Thermal label paper	40	30	B1,B21,B3S	white	gap	230
+b-white-40x20	White	Thermal label paper	40	20	B1,B21,B3S	white	gap	320
+b-white-40x70	White	Thermal label paper	40	70	B1,B21,B3S	white	gap	110
+b-2-row-50x15	2-Row	Thermal label paper	50	15	B1,B21,B3S	white	gap	460
+b-file-folder-labels-50x170	File Folder Labels	Thermal label paper	50	170	B1,B21,B3S	white	gap	45
+b-white-freezer-50x25	White Freezer	Thermal label paper	50	25	B1,B21,B3S	white	gap	265
+b-clear-40x30	Clear	Transparent thermal label paper	40	30	B21,B1,B2,B3S,B31,B4	clear	transparent	230
+b-clear-50x30	Clear	Transparent thermal label paper	50	30	B21,B1,B2,B3S,B31,B4	clear	transparent	230
+b-round-clear-50x50	Round Clear	Transparent thermal label paper	50	50	B21,B1,B2,B3S,B31,B4	clear	transparent	150
+b-round-clear-31x31	Round Clear	Transparent thermal label paper	31	31	B21,B1,B2,B3S,B31,B4	clear	transparent	210
+b-clear-40x20	Clear	Transparent thermal label paper	40	20	B21,B1,B2,B3S,B31,B4	clear	transparent	320
+b-white-round-50x50	White round	Thermal label tape	50	50	B1,B21,B3S	white	gap	150
+b-clear-round-50x50	Clear round	Thermal label tape	50	50	B1,B21,B3S	clear	transparent	150
+b-white-round-31x31	White round	Thermal label tape	31	31	B1,B21,B3S	white	gap	210
+b-clear-round-31x31	Clear round	Thermal label tape	31	31	B1,B21,B3S	clear	transparent	210
+b-wave-round-34x34	Wave Round	Thermal label tape	34	34	B1,B21,B3S	white	gap	200
+b-colorful-b-34x34	Colorful B	Thermal label paper	34	34	B21,B1,B2,B3S,B31,B4	white	gap	200
+b-girlish-colors-50x30	Girlish Colors	Thermal label paper	50	30	B21,B1,B2,B3S,B31,B4	white	gap	230
+b-promo-label-50x90	Promo Label	Thermal label paper	50	90	B21,B1,B2,B3S,B31,B4	white	gap	85
+b-rmv-starburst-50x80	Rmv Starburst	Thermal label paper	50	80	B21,B1,B2,B3S,B31,B4	white	gap	95
+b-2l3r-yellow-15x8	/2L3R  Yellow	Thermal label paper	15	8	B21,B1,B2,B3S,B31,B4	yellow	gap	1590
+b-2l-white-cable-label-25x76	/2L  White Cable Label	Cable label	25	76	B21,B203,B1,B3S,B31,B4	white	gap	200
+b-white-cable-label-updated-design-25x78	White Cable Label (Updated Design)	Cable label	25	78	B21,B203,B1,B3S,B31,B4	white	gap	100
+b-yellow-cable-label-updated-design-25x78	Yellow Cable Label (Updated Design)	Cable label	25	78	B21,B203,B1,B3S,B31,B4	yellow	gap	100
+b-white-jewelry-label-30x70	White Jewelry Label	Jewelry label	30	70	B1,B21,B3S	white	gap	100
+b-tea-brown-jewelry-label-30x70	Tea Brown Jewelry Label	Jewelry label	30	70	B1,B21,B3S	white	gap	100
+b-white-jewelry-label-25x75	White Jewelry Label	Jewelry label	25	75	B1,B21,B3S	white	gap	100
+n1-white-14x30	White	Thermal-transfer PET	14	30	N1	white	gap	190
+n1-white-14x40	White	Thermal-transfer PET	14	40	N1	white	gap	150
+n1-white-14x50	White	Thermal-transfer PET	14	50	N1	white	gap	125
+n1-white-cable-label-12-5x109	White Cable Label	Thermal-transfer PET	12.5	109	N1	white	gap	60
+n1-hologram-14x30	Hologram	Thermal-transfer PET	14	30	N1	silver	gap	190
+n1-round-hologram-14x28	Round Hologram	Thermal-transfer PET	14	28	N1	silver	gap	200
+n1-matte-silver-14x30	Matte Silver	Thermal-transfer PET	14	30	N1	silver	gap	210
+n1-clear-14x30	Clear	Thermal-transfer PET	14	30	N1	clear	transparent	190
+n1-yellow-14x40	Yellow	Thermal-transfer PET	14	40	N1	yellow	gap	150
+n1-white-14x30-cryo	Cryogenic White	Cryogenic label	14	30	N1	white	gap	155
+n1-white-9-5x25-cryo	Cryogenic White	Cryogenic label	9.5	25	N1	white	gap	180
+n1-white-9-5x34-5-cryo	Cryogenic White	Cryogenic label	9.5	34.5	N1	white	gap	140
+d-white-25x50	White	Direct thermal	25	50	D101	white	gap	125
+d-colour-unspecified-25x39	Colour unspecified	Direct thermal	25	39	D101	white	gap	160
+d-white-12x40	White	Direct thermal	12	40	D11,D110,D101	white	gap	155
+d-cherry-blossom-12x40	Cherry blossom	Direct thermal	12	40	D11,D110,D101	white	gap	155
+d-green-12x40	Green	Direct thermal	12	40	D11,D110,D101	green	gap	155
+d-white-12x75	White	Direct thermal	12	75	D11,D110,D101	white	gap	90
+d-white-14x28	White	Direct thermal	14	28	D11,D110,D101	white	gap	205
+d-white-15x50	White	Direct thermal	15	50	D11,D110,D101	white	gap	125
+d-white-12x30	White	Direct thermal	12	30	D11,D110,D101	white	gap	195
+d-white-15x30	White	Direct thermal	15	30	D11,D110,D101	white	gap	195
+d-white-12x22	White	Direct thermal	12	22	D11,D110,D101	white	gap	250
+d-white-14x30	White	Direct thermal	14	30	D11,D110,D101	white	gap	195
+d-pink-12x40	Pink	Direct thermal	12	40	D11,D110,D101	pink	gap	155
+d-white-12-5x109	White	Direct thermal	12.5	109	D11,D110,D101	white	gap	60
+d-yellow-12-5x109	Yellow	Direct thermal	12.5	109	D11,D110,D101	yellow	gap	60
+d-clear-14x30	Clear	Direct thermal	14	30	D11,D110,D101	clear	transparent	210
+d-clear-14x28	Clear	Direct thermal	14	28	D11,D110,D101	clear	transparent	220
+d-clear-14x40	Clear	Direct thermal	14	40	D11,D110,D101	clear	transparent	160
+d-luminous-13x35	Luminous	Direct thermal	13	35	D11,D110,D101	white	gap	90
+d-round-white-14x28	Round White	Direct thermal	14	28	D11,D110,D101	white	gap	220
+d-round-transparent-14x28	Round Transparent	Direct thermal	14	28	D11,D110,D101	clear	transparent	220

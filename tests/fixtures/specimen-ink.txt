@@ -1,0 +1,24 @@
+Barlow Semi Condensed | 203 | 9043 | 24 7 365 142
+Oswald | 203 | 8688 | 24 9 356 144
+Bebas Neue | 203 | 9005 | 24 5 314 137
+Archivo Narrow | 203 | 7735 | 24 8 352 143
+Inter | 203 | 7837 | 25 6 446 142
+Barlow | 203 | 6227 | 24 7 397 143
+IBM Plex Sans | 203 | 7922 | 25 7 441 143
+Quicksand | 203 | 6013 | 25 6 429 143
+Playfair Display | 203 | 7385 | 24 7 412 143
+Source Serif 4 | 203 | 7435 | 24 7 409 144
+JetBrains Mono | 203 | 8889 | 25 6 549 143
+Patrick Hand | 203 | 6251 | 24 8 353 144
+Barlow Semi Condensed | 300 | 18839 | 36 11 539 211
+Oswald | 300 | 18207 | 35 14 526 214
+Bebas Neue | 300 | 19586 | 36 7 463 205
+Archivo Narrow | 300 | 16092 | 35 12 521 212
+Inter | 300 | 16661 | 36 9 660 210
+Barlow | 300 | 13322 | 36 12 586 211
+IBM Plex Sans | 300 | 16931 | 36 10 651 212
+Quicksand | 300 | 13065 | 36 10 633 211
+Playfair Display | 300 | 15341 | 35 11 608 213
+Source Serif 4 | 300 | 15792 | 36 11 604 213
+JetBrains Mono | 300 | 18987 | 36 9 813 211
+Patrick Hand | 300 | 13286 | 35 12 522 214

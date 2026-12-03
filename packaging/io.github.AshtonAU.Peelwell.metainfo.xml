@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.AshtonAU.Peelwell</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Peelwell</name>
+  <summary>Design and proof thermal labels</summary>
+  <developer id="io.github.ashtonau">
+    <name>Peelwell contributors</name>
+  </developer>
+  <launchable type="desktop-id">peelwell.desktop</launchable>
+  <description>
+    <p>Lay out text, barcodes and artwork at your printer’s resolution. Create variants
+    from a shared design, freeze approved proofs and track the quantity printed.
+    Use the virtual printer to export a proof without connecting a printer.</p>
+  </description>
+  <url type="homepage">https://github.com/AshtonAU/peelwell</url>
+  <url type="bugtracker">https://github.com/AshtonAU/peelwell/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Design workspace with a label proof and its variants</caption>
+      <image>https://raw.githubusercontent.com/AshtonAU/peelwell/main/docs/screenshots/design.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Project library with saved designs</caption>
+      <image>https://raw.githubusercontent.com/AshtonAU/peelwell/main/docs/screenshots/library.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <supports><control>keyboard</control><control>pointing</control></supports>
+</component>
