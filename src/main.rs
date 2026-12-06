@@ -50,7 +50,7 @@ fn poll(s: &mut Studio, clock: f64, tx: &mut Tx) -> bool {
     let recovery = s.poll_recovery(clock, tx);
     s.observe_edit_focus(tx.focused());
     s.sync_title(tx);
-    let radio = s.poll_printer(clock, tx);
+    let radio = s.poll_printer(clock, tx) | s.poll_lineup();
     if s.gallery.open {
         return gallery::poll(s, tx) || radio || background_changed || paths || recovery;
     }

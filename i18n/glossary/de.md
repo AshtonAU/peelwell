@@ -35,6 +35,7 @@ Fixed German terms for Peelwell's interface. The person is addressed as „Sie�
 | run / print run | Druckauftrag | Short form „Auftrag“; „job“ is also „Auftrag“. |
 | material run | Materialdurchgang | One pass with a single stock and ribbon. |
 | sample | Testetikett | „Ein Testetikett drucken“. |
+| line-up label | Ausrichtetikett | Ein eigenes Design, das beim Ausrichten einer neuen Rolle statt eines Testetiketts gedruckt wird; zählt nicht zur Bestellung. „Ausricht-Design“ für die Datei. |
 | batch | Stapel | „Stapel drucken“. |
 | printhead | Druckkopf | |
 | density | Druckdichte | Short form „Dichte“ where the context is clear. |

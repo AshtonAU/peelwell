@@ -29,7 +29,13 @@ fn writable() -> Value {
         }},
         "features":{"type":"object","additionalProperties":false,"properties":{
             "order":{"type":"boolean"},"history":{"type":"boolean"},"assets":{"type":"boolean"},"finishes":{"type":"boolean"}
-        }}
+        }},
+        "lineup_designs":{
+            "type":"array",
+            "items":{"type":"string"},
+            "maxItems":crate::units::MAX_LINEUP_DESIGNS,
+            "description":"Absolute paths of design files Press offers to print when lining up a new roll. A line-up label doesn't count toward the job; the first design whose current proof matches the job's printer and label size is used."
+        }
     })
 }
 
@@ -256,6 +262,34 @@ mod tests {
             )
             .unwrap()["label"]["brand"],
             "Studio"
+        );
+        // Line-up designs: absolute paths only, read back as written.
+        let promo = temp.path().join("promo.peelwell");
+        assert_eq!(
+            prefs(
+                "update_settings",
+                json!({"changes":{"lineup_designs":[promo]}})
+            )
+            .unwrap()["lineup_designs"],
+            json!([promo])
+        );
+        assert_eq!(
+            prefs("read_settings", json!({})).unwrap()["lineup_designs"],
+            json!([promo])
+        );
+        assert!(
+            prefs(
+                "update_settings",
+                json!({"changes":{"lineup_designs":["relative.peelwell"]}})
+            )
+            .is_err()
+        );
+        assert!(
+            prefs(
+                "update_settings",
+                json!({"changes":{"lineup_designs":[promo, promo]}})
+            )
+            .is_err()
         );
         let size = json!({"name":"Shelf edge","across_mm":40,"along_mm":20});
         assert_eq!(

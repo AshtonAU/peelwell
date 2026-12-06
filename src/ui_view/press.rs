@@ -1478,6 +1478,12 @@ fn supply_inspection(s: &Studio, p: Pal) -> Option<El> {
                         s.print_blocker_for(Some(1)).is_none(),
                         |s, _| s.print_after_swap(true),
                     ))
+                    .children(lineup_button(
+                        s,
+                        p,
+                        "swap-lineup",
+                        s.print_blocker_for(Some(1)).is_none(),
+                    ))
                     .child(button(
                         p,
                         "swap-print",
@@ -1544,10 +1550,15 @@ fn supply_inspection(s: &Studio, p: Pal) -> Option<El> {
 
 /// A test label printed outside a roll change: did it print straight? Yes prints every label
 /// the run still has; no prints another test label, which doesn't count either.
+///
+/// After a line-up label, no prints another line-up label, and a test label of the job stays
+/// on offer beside it.
 fn test_inspection(s: &Studio, p: Pal) -> Option<El> {
     let remaining = s.test_check()?;
     let resume = remaining.clamp(1, *peelwell::units::COPIES.end());
-    let actions = row()
+    let lineup = s.lineup_check();
+    let one = s.print_blocker_for(Some(1)).is_none();
+    let mut actions = row()
         .key("check-test")
         .gap(8.0)
         .center_y()
@@ -1559,23 +1570,58 @@ fn test_inspection(s: &Studio, p: Pal) -> Option<El> {
             Kind::Primary,
             s.print_blocker_for(Some(resume)).is_none(),
             |s, _| s.print_after_test(),
-        ))
-        .child(button(
-            p,
-            "test-again",
-            t!("press.roll_change.straight_no"),
-            Kind::Secondary,
-            s.print_blocker_for(Some(1)).is_none(),
-            |s, _| s.ask_sample(),
         ));
+    if lineup {
+        actions = actions.child(button(
+            p,
+            "lineup-again",
+            t!("press.lineup.again"),
+            Kind::Secondary,
+            one && s.lineup_design().is_some(),
+            |s, _| s.ask_lineup_label(),
+        ));
+    }
+    actions = actions.child(button(
+        p,
+        "test-again",
+        if lineup {
+            t!("press.steps.print_test")
+        } else {
+            t!("press.roll_change.straight_no")
+        },
+        Kind::Secondary,
+        one,
+        |s, _| s.ask_sample(),
+    ));
     Some(banner(
         p,
         "test-check",
         Tone::Info,
         t!("press.roll_change.straight_title"),
-        &tn!("press.roll_change.straight_detail", remaining),
+        &if lineup {
+            tn!("press.lineup.straight_detail", remaining)
+        } else {
+            tn!("press.roll_change.straight_detail", remaining)
+        },
         Some(actions),
     ))
+}
+
+/// "Print a line-up label…" beside a test label, when a line-up design in Settings matches
+/// the selected proof's printer and label size.
+fn lineup_button(s: &Studio, p: Pal, key: &str, enabled: bool) -> Option<El> {
+    let design = s.lineup_design()?;
+    Some(
+        button(
+            p,
+            key,
+            t!("press.steps.print_lineup"),
+            Kind::Secondary,
+            enabled,
+            |s, _| s.ask_lineup_label(),
+        )
+        .help(t!("press.steps.print_lineup_help", name = design.name)),
+    )
 }
 
 fn sample_inspection(s: &Studio, p: Pal) -> Option<El> {
@@ -2388,6 +2434,12 @@ fn print_steps(
                             t!("press.steps.print_sample_help")
                         }),
                     )
+                    .children(lineup_button(
+                        s,
+                        p,
+                        "print-lineup",
+                        sample_blocker.is_none(),
+                    ))
                     .child(spacer())
                     .child(density_link);
                 match &sample_blocker {

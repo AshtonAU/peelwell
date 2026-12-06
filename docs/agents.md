@@ -293,7 +293,7 @@ Run `stock_coverage` with `{"path":"bands.peelwell"}` to compare order quantitie
 
 ### Preferences and archives
 
-Call `update_settings` with `{"changes":{"appearance":"dark","units":"millimetres"}}`. Nested changes such as `{"changes":{"label":{"brand":"Bakery"}}}` preserve other defaults. Use `backup_library` with `{"path":"bakery.zip"}` for a new archive, and `restore_backup` with the archive path and `confirm: true` to restore the library. Restoration checks for active printing and protects changed design files. Hardware and folder choices remain local.
+Call `update_settings` with `{"changes":{"appearance":"dark","units":"millimetres"}}`. Nested changes such as `{"changes":{"label":{"brand":"Bakery"}}}` preserve other defaults. `{"changes":{"lineup_designs":["/home/me/Labels/thanks.peelwell"]}}` replaces the list of line-up designs, given as absolute paths. Use `backup_library` with `{"path":"bakery.zip"}` for a new archive, and `restore_backup` with the archive path and `confirm: true` to restore the library. Restoration checks for active printing and protects changed design files. Hardware and folder choices remain local.
 
 For canvas inspection, send `app_set_canvas` the open design path and `{"zoom_percent":200,"grid_mm":2,"rulers":true}` alongside it. To reuse artwork, pass source and destination paths to `copy_layers` with the layer names or indices. Use `duplicate_layers` for a copy within the original design.
 

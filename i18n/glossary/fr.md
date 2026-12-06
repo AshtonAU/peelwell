@@ -29,6 +29,7 @@ Termes fixés pour l’interface française : vouvoiement, boutons à l’infini
 | label | étiquette | |
 | run / print run | tirage | |
 | sample | essai | « Imprimer un essai ». |
+| line-up label | étiquette d’alignement | Un design à soi imprimé pour aligner un nouveau rouleau à la place d’une étiquette d’essai ; ne compte pas dans la commande. |
 | printhead | tête d’impression | |
 | density | densité | |
 | gap / black mark / continuous | à espacement / à marque noire / continu | Types de rouleau. |

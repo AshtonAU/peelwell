@@ -18,6 +18,8 @@ pub const ROLL_SIZE_TOLERANCE_MM: f32 = 0.5;
 pub const QUANTITY: RangeInclusive<u32> = 1..=1_000_000;
 
 pub const MAX_SAVED_SIZES: usize = 200;
+/// Line-up designs Settings keeps for lining up a new roll.
+pub const MAX_LINEUP_DESIGNS: usize = 20;
 pub const MAX_MASK_SIDE: u32 = 16_384;
 pub const STOCK_NOTE_BYTES: usize = 1024;
 pub const STOCK_TEXT_BYTES: usize = 256;

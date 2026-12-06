@@ -2919,5 +2919,22 @@
   "press.swap.ready_detail": "新的标签卷和碳带已记录为已装入。新卷的前几张标签可能会打歪，请先打印一张测试标签。",
   "press.swap.cancel": "暂不",
   "press.steps.test_title": "打印一张测试标签",
-  "press.steps.test_detail": "检查对齐和浓度。测试标签不计入批量数量。"
+  "press.steps.test_detail": "检查对齐和浓度。测试标签不计入批量数量。",
+  "press.steps.print_lineup": "打印一张对齐标签…",
+  "press.steps.print_lineup_help": "打印一张“{{name}}”标签来对齐纸卷。不计入此订单。",
+  "press.lineup.again": "不正，再打一张对齐标签",
+  "press.lineup.straight_detail.other": "对齐标签不计入此订单，因此还有{{count}}张待打印。",
+  "press.lineup.dialog_title": "打印一张对齐标签",
+  "workflow.lineup.no_match": "设置中的对齐设计都没有适用于此打印机和标签尺寸的当前已批准校样。",
+  "workflow.lineup.open_failed": "无法打开对齐设计：{{error}}",
+  "workflow.lineup.count_first": "打印其他内容前，请先在这里清点对齐标签，然后重新打开{{design}}。",
+  "workflow.lineup.printed": "已从“{{name}}”打印对齐标签。此订单的计数不变。",
+  "workflow.lineup.reopen_failed": "对齐标签已打印，但无法重新打开该任务的设计：{{error}}",
+  "workflow.lineup.limit": "请先移除一个对齐设计，再添加新的。",
+  "settings.printing.lineup.title": "对齐标签",
+  "settings.printing.lineup.detail": "装入新纸卷对齐时用来代替测试标签打印的自有设计。不计入订单。“印刷”会使用第一个具有适用于该任务打印机和标签尺寸的当前已批准校样的设计。",
+  "settings.printing.lineup.empty": "还没有对齐设计。",
+  "settings.printing.lineup.missing": "找不到文件",
+  "settings.printing.lineup.add": "添加设计…",
+  "settings.printing.lineup.dialog_title": "选择对齐设计"
 }

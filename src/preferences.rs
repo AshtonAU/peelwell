@@ -246,6 +246,11 @@ pub struct Settings {
     /// When that check happened, as Unix seconds.
     pub last_verified_at: Option<u64>,
     pub run_copies: RunCopies,
+    /// The owner's own designs Press offers to print when lining up a new roll, instead of a
+    /// test label of the job. The first one whose current proof matches the job's printer
+    /// and label size is used. Absolute paths to design files.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub lineup_designs: Vec<PathBuf>,
 }
 
 impl Default for Settings {
@@ -285,6 +290,7 @@ impl Default for Settings {
             last_verified: None,
             last_verified_at: None,
             run_copies: RunCopies::Remaining,
+            lineup_designs: Vec::new(),
         }
     }
 }
@@ -398,6 +404,11 @@ impl Settings {
         if self.last_usb_printer.as_ref().is_some_and(|r| !r.valid()) {
             self.last_usb_printer = None;
         }
+        let mut seen = std::collections::BTreeSet::new();
+        self.lineup_designs
+            .retain(|path| path.is_absolute() && seen.insert(path.clone()));
+        self.lineup_designs
+            .truncate(crate::units::MAX_LINEUP_DESIGNS);
         self.version = SETTINGS_VERSION;
         self
     }

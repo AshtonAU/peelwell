@@ -36,6 +36,19 @@ enum Step {
 pub struct TestCheck {
     path: Option<PathBuf>,
     approval: u64,
+    /// The label was a line-up label from another design, not a test label of this proof.
+    lineup: bool,
+}
+
+impl TestCheck {
+    /// A line-up label printed before the run of `approval` in the design at `path`.
+    pub(super) fn lineup(path: PathBuf, approval: u64) -> Self {
+        TestCheck {
+            path: Some(path),
+            approval,
+            lineup: true,
+        }
+    }
 }
 
 /// What Press shows for a run carried across a roll change.
@@ -200,6 +213,11 @@ impl Studio {
             return None;
         }
         Some(self.remaining_of(approval)).filter(|&n| n > 0)
+    }
+
+    /// Whether the label waiting for the owner's check was a line-up label.
+    pub fn lineup_check(&self) -> bool {
+        self.test_check().is_some() && self.test_check.as_ref().is_some_and(|c| c.lineup)
     }
 
     /// The test label printed straight: print every label the run still has, through the
@@ -371,6 +389,7 @@ impl Studio {
                 self.test_check = Some(TestCheck {
                     path: self.path.clone(),
                     approval,
+                    lineup: false,
                 });
                 self.say(Tone::Good, t!("workflow.roll_change.test_recorded"));
             }

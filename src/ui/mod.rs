@@ -385,6 +385,10 @@ pub struct Studio {
     pub test_check: Option<roll_change::TestCheck>,
     /// The queued run waiting for a roll or ribbon change before it prints.
     pub supply_change: Option<supply_change::SupplyChange>,
+    /// A line-up label printing from its own design, with the job's design to open again.
+    pub lineup: Option<lineup::Trip>,
+    /// The line-up designs listed in Settings, as last read.
+    pub lineup_designs: Vec<lineup::Candidate>,
     /// The first new quick label this session said where it's kept.
     pub quick_label_explained: bool,
     /// The label font picker in the Design inspector.
@@ -729,6 +733,8 @@ impl Studio {
             roll_change: None,
             test_check: None,
             supply_change: None,
+            lineup: None,
+            lineup_designs: Vec::new(),
             quick_label_explained: false,
             label_fonts: crate::font_picker::Picker::default(),
             thumbs: thumbs::Thumbs::default(),
@@ -1157,6 +1163,7 @@ impl Studio {
         self.tab = tab;
         if tab == Tab::Press {
             self.refresh_statuses();
+            self.refresh_lineup();
             if !check_hardware {
                 return;
             }
@@ -1248,6 +1255,7 @@ mod document_control;
 mod documents;
 mod editing;
 mod history;
+pub(crate) mod lineup;
 pub(crate) mod media;
 pub mod order_approval;
 pub(crate) mod print;
