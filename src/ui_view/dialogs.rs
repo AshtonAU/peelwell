@@ -634,6 +634,8 @@ fn confirm_print_dialog(
             title
         } else if s.test_label_pending() {
             t!("press.roll_change.test_dialog").to_string()
+        } else if s.lineup_label_pending() {
+            t!("press.lineup.dialog_title").to_string()
         } else if copies == 1 {
             t!("dialog.print.sample_title").to_string()
         } else {

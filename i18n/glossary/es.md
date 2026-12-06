@@ -18,6 +18,7 @@ Glosario de Peelwell en español: español neutro internacional, tratamiento de 
 | run / print run | tirada | “Tirada” de imprenta; “tiradas por contar”. |
 | material run | tirada por material | Una tirada por combinación de papel y cinta. |
 | sample | muestra | Etiqueta de prueba antes del lote. |
+| line-up label | etiqueta de alineación | Un diseño propio que se imprime al alinear un rollo nuevo en lugar de una etiqueta de prueba; no cuenta para el pedido. |
 | batch | lote | |
 | copies | copias | |
 | stock | papel | Color del papel de las etiquetas. Con valor: “Papel: Dorado”. |

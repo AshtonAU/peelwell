@@ -19,6 +19,7 @@ Glossário de português do Brasil (pt-BR) para a interface do Peelwell: trate a
 | label | etiqueta | |
 | run / print run | tiragem | “Próxima tiragem”, “tiragem por material”. |
 | sample | amostra | “Imprimir amostra”. |
+| line-up label | etiqueta de alinhamento | Um design próprio impresso ao alinhar um rolo novo em vez de uma etiqueta de teste; não conta no pedido. |
 | printhead | cabeça de impressão | |
 | density | densidade | “Densidade de impressão”. |
 | gap / black mark / continuous | com espaçamento / com marca preta / contínua | “Etiquetas com espaçamento”, “Etiquetas com marca preta”, “Fita contínua”. |

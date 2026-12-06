@@ -212,10 +212,12 @@ impl Store {
     }
 
     pub fn reset(&mut self) -> Result<(), String> {
-        // Remembered locations and saved label sizes aren't preferences; keep them.
+        // Remembered locations, saved label sizes and line-up designs aren't preferences;
+        // keep them.
         self.change(|s| {
             *s = Settings {
                 labels: std::mem::take(&mut s.labels),
+                lineup_designs: std::mem::take(&mut s.lineup_designs),
                 last_design: s.last_design.take(),
                 last_printer: s.last_printer.take(),
                 last_printer_name: s.last_printer_name.take(),
@@ -492,6 +494,59 @@ mod tests {
         let unknown = Store::from_dir(Some(dir.path().to_path_buf()));
         assert!(unknown.problem.is_none());
         assert_eq!(unknown.settings.language, None);
+    }
+
+    #[test]
+    fn line_up_designs_persist_survive_a_reset_and_older_files_have_none() {
+        let dir = tempfile::tempdir().unwrap();
+        // A file written before the setting existed loads with no line-up designs, and
+        // saving it again doesn't add the key.
+        fs::write(
+            dir.path().join("settings.json"),
+            br#"{"version":1,"density":4}"#,
+        )
+        .unwrap();
+        let mut store = Store::from_dir(Some(dir.path().to_path_buf()));
+        assert!(store.problem.is_none());
+        assert!(store.settings.lineup_designs.is_empty());
+        store.change(|s| s.density = 2).unwrap();
+        let saved = fs::read_to_string(dir.path().join("settings.json")).unwrap();
+        assert!(!saved.contains("lineup_designs"), "{saved}");
+
+        let promo = dir.path().join("promo.peelwell");
+        let thanks = dir.path().join("thanks.peelwell");
+        store
+            .change(|s| s.lineup_designs = vec![promo.clone(), thanks.clone()])
+            .unwrap();
+        let again = Store::from_dir(Some(dir.path().to_path_buf()));
+        assert_eq!(
+            again.settings.lineup_designs,
+            [promo.clone(), thanks.clone()]
+        );
+
+        // Relative paths and repeats are dropped, and the list is capped.
+        let mut s = again.settings.clone();
+        s.lineup_designs = vec![
+            PathBuf::from("relative.peelwell"),
+            promo.clone(),
+            promo.clone(),
+        ];
+        assert_eq!(s.sanitised().lineup_designs, std::slice::from_ref(&promo));
+        let many = Settings {
+            lineup_designs: (0..40)
+                .map(|i| dir.path().join(format!("{i}.peelwell")))
+                .collect(),
+            ..Settings::default()
+        };
+        assert_eq!(
+            many.sanitised().lineup_designs.len(),
+            peelwell::units::MAX_LINEUP_DESIGNS
+        );
+
+        // Line-up designs are a printing setup, not a preference: a reset keeps them.
+        let mut store = Store::from_dir(Some(dir.path().to_path_buf()));
+        store.reset().unwrap();
+        assert_eq!(store.settings.lineup_designs, [promo, thanks]);
     }
 
     fn saved_original(dir: &std::path::Path) -> Vec<u8> {

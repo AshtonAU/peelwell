@@ -167,6 +167,13 @@ pub(super) fn printing_page(s: &Studio, p: Pal) -> Vec<El> {
                 ),
             ],
         ),
+        tall_setting(
+            p,
+            "lineup",
+            t!("settings.printing.lineup.title"),
+            t!("settings.printing.lineup.detail"),
+            lineup_designs(s, p),
+        ),
         group(
             p,
             "printers",
@@ -243,6 +250,92 @@ pub(super) fn printing_page(s: &Studio, p: Pal) -> Vec<El> {
             ],
         ),
     ]
+}
+
+/// The line-up designs, each with Remove, and Add design… to choose another file.
+fn lineup_designs(s: &Studio, p: Pal) -> El {
+    let designs = &s.prefs.settings.lineup_designs;
+    let mut list = col().key("lineup-designs").w_full().gap(8.0);
+    if designs.is_empty() {
+        list = list.child(
+            text(t!("settings.printing.lineup.empty"))
+                .key("lineup-empty")
+                .font(ty::META)
+                .color(p.ink2)
+                .wrap(),
+        );
+    }
+    for (index, path) in designs.iter().enumerate() {
+        let name = path.file_stem().map_or_else(
+            || path.display().to_string(),
+            |n| n.to_string_lossy().into(),
+        );
+        let place = if path.is_file() {
+            path.parent()
+                .map_or_else(String::new, |dir| dir.display().to_string())
+        } else {
+            t!("settings.printing.lineup.missing").into()
+        };
+        list = list.child(
+            row()
+                .key(format!("lineup-{index}"))
+                .w_full()
+                .gap(12.0)
+                .center_y()
+                .child(
+                    col()
+                        .key("words")
+                        .grow(1.0)
+                        .min_w(0.0)
+                        .gap(2.0)
+                        .child(text(name).key("name").font(ty::BODY).color(p.ink).wrap())
+                        .child(text(place).key("place").font(ty::META).color(p.ink2).wrap()),
+                )
+                .child(button(
+                    p,
+                    &format!("lineup-remove-{index}"),
+                    t!("common.remove"),
+                    Kind::Quiet,
+                    true,
+                    move |s, _| s.remove_lineup_design(index),
+                )),
+        );
+    }
+    list.child(
+        row()
+            .key("lineup-actions")
+            .w_full()
+            .justify_end()
+            .child(button(
+                p,
+                "lineup-add",
+                t!("settings.printing.lineup.add"),
+                Kind::Secondary,
+                designs.len() < peelwell::units::MAX_LINEUP_DESIGNS,
+                |s: &mut Studio, tx| {
+                    let options = rune::FileDialogOptions {
+                        title: t!("settings.printing.lineup.dialog_title").into(),
+                        directory: s.dialog_folder(),
+                        ..Default::default()
+                    }
+                    .filter(
+                        t!("workflow.documents.project_filter"),
+                        &[crate::ui::PROJECT_EXT],
+                    );
+                    tx.open_file(options, |s: &mut Studio, result, _| match result {
+                        Ok(Some(path)) => s.add_lineup_design(path),
+                        Ok(None) => {}
+                        Err(e) => s.say(
+                            Tone::Bad,
+                            t!(
+                                "workflow.documents.file_dialog_failed",
+                                error = e.to_string()
+                            ),
+                        ),
+                    });
+                },
+            )),
+    )
 }
 
 /// The chosen or remembered printer that isn't in the list below, with Forget.

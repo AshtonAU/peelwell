@@ -317,6 +317,8 @@ mod inventory;
 mod languages;
 #[path = "workflows/layer_list.rs"]
 mod layer_list;
+#[path = "workflows/lineup.rs"]
+mod lineup;
 #[path = "workflows/numbered_copies.rs"]
 mod numbered_copies;
 #[path = "workflows/order.rs"]

@@ -2919,5 +2919,22 @@
   "press.swap.ready_detail": "新しいロールとリボンを装着済みとして記録しました。新しいロールの最初のラベルは曲がることがあるので、先にテストラベルを印刷してください。",
   "press.swap.cancel": "後で",
   "press.steps.test_title": "テストラベルを1枚",
-  "press.steps.test_detail": "位置と濃度を確認してください。テストラベルは本番印刷の枚数に含まれません。"
+  "press.steps.test_detail": "位置と濃度を確認してください。テストラベルは本番印刷の枚数に含まれません。",
+  "press.steps.print_lineup": "位置合わせラベルを1枚…",
+  "press.steps.print_lineup_help": "ロールの位置合わせに「{{name}}」のラベルを1枚印刷します。この注文の枚数には数えません。",
+  "press.lineup.again": "いいえ、位置合わせラベルをもう1枚",
+  "press.lineup.straight_detail.other": "位置合わせラベルはこの注文に数えないので、あと{{count}}枚印刷します。",
+  "press.lineup.dialog_title": "位置合わせラベルを1枚印刷",
+  "workflow.lineup.no_match": "設定の位置合わせデザインに、このプリンターとラベルサイズの最新の承認済みプルーフがありません。",
+  "workflow.lineup.open_failed": "位置合わせデザインを開けませんでした: {{error}}",
+  "workflow.lineup.count_first": "ほかを印刷する前に、ここで位置合わせラベルを数えてから、{{design}}をもう一度開いてください。",
+  "workflow.lineup.printed": "「{{name}}」の位置合わせラベルを印刷しました。この注文の枚数は変わりません。",
+  "workflow.lineup.reopen_failed": "位置合わせラベルは印刷しましたが、ジョブのデザインをもう一度開けませんでした: {{error}}",
+  "workflow.lineup.limit": "追加する前に、位置合わせデザインを1つ取り除いてください。",
+  "settings.printing.lineup.title": "位置合わせラベル",
+  "settings.printing.lineup.detail": "新しいロールの位置合わせで、テストラベルの代わりに印刷する自分のデザインです。注文の枚数には数えません。印刷では、ジョブのプリンターとラベルサイズに合う最新の承認済みプルーフがある最初のデザインを使います。",
+  "settings.printing.lineup.empty": "位置合わせデザインはまだありません。",
+  "settings.printing.lineup.missing": "ファイルが見つかりません",
+  "settings.printing.lineup.add": "デザインを追加…",
+  "settings.printing.lineup.dialog_title": "位置合わせデザインを選択"
 }

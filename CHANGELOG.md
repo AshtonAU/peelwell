@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Line-up labels.** Line up a new roll with your own promotional or alignment label instead of a test label of the job. Add designs under Settings ▸ Printers and connections ▸ **Line-up labels** (or `lineup_designs` through `update_settings`). When the job's printer model and label size match a line-up design with a current approved proof, Press Step 1 and the roll or ribbon change show **Print a line-up label…** beside **Print a test label…**. It prints one copy of the line-up design's proof through the normal confirmation and checks, counted on that design's own approval, and the job's remaining and confirmed counts don't change. Press then asks **Did it print straight?**: **Yes, print the N labels**, **No, print another line-up label**, or **Print a test label…**. Older settings files load unchanged, with no line-up designs.
+
 ## 1.0.0
 
 First public release. Linux is the supported platform and the NIIMBOT M3 over USB is proven on real print runs; Windows and macOS builds are previews.
